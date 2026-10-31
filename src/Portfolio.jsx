@@ -109,10 +109,10 @@ const TIMELINE = [
   },
   {
     kind: "experience", role: "Student Expert — ASIIN e.V. Accreditation Panels",
-    org: "ASIIN e.V. (Germany) · Namangan & Nukus, Uzbekistan", date: "Sep 2026 – Oct 2026",
+    org: "ASIIN e.V. (Germany) · Namangan & Nukus, Uzbekistan", date: "Sep 2026 – Present",
     points: [
-      "Assessed Computer Science and Engineering degree programmes at Namangan and Nukus state technical universities against ASIIN and EUR-Inf criteria",
-      "Reviewed self-assessment reports and evidence, and took part in on-site audits alongside professors from German universities",
+      "Assessing Computer Science and Engineering degree programmes at Namangan and Nukus state technical universities against ASIIN and EUR-Inf criteria",
+      "Reviewed self-assessment reports and evidence, and took part in the October 2026 on-site audits alongside professors from German universities; post-audit report review ongoing",
     ],
   },
   {
@@ -154,6 +154,7 @@ const CERTS = [
   { name: "Google Data Analytics", issuer: "Professional Certificate", featured: true },
   { name: "Google Advanced Data Analytics", issuer: "Certificate", featured: true },
   { name: "Google Business Intelligence", issuer: "Certificate", featured: true },
+  { name: "Introduction to Generative AI", issuer: "Google Cloud · Learning Path", featured: false },
   { name: "Mathematics for Machine Learning", issuer: "and Data Science", featured: false },
   { name: "Cisco CCNA 200-301", issuer: "Networking", featured: false },
 ];
