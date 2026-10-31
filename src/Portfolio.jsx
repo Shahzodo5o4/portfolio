@@ -21,7 +21,7 @@ const PROFILE = {
   email: "shahzod.bahronov05@gmail.com",
   phone: "+998 94 426 22 40",
   summary:
-    "Data analyst turning raw data into clear, actionable insights — from the SQL that finds the leak through to the Power BI report that prices it. Currently Manager of International Rankings at TUIT, Tashkent. Experienced in working with machine learning, NLP, and large language models, including production-style multi-agent systems with RAG, evaluation, and tracing. Google-certified across the full analytics workflow.",
+    "Data analyst turning raw data into clear, actionable insights — from the SQL that finds the leak through to the Power BI report that prices it. Currently Manager of International Rankings at TUIT, Tashkent, and an M.Sc. student in Geographic Information Systems, forecasting water-body dynamics from satellite and climate data. Experienced in working with machine learning, NLP, and large language models, including production-style multi-agent systems with RAG, evaluation, and tracing. Google-certified across the full analytics workflow.",
   socials: {
     github: "https://github.com/Shahzodo5o4",
     linkedin: "https://www.linkedin.com/in/shahzod-bahronov-812041339",
@@ -38,8 +38,8 @@ const STATS = [
 const SKILL_GROUPS = [
   { icon: Database, title: "Data Analysis & BI", items: ["SQL (PostgreSQL, MySQL)", "Window functions & CTEs", "Power BI", "Star schema modeling", "Data quality & profiling", "Statistical testing (z-test, p-value)", "Excel", "Google Sheets"] },
   { icon: Code2, title: "Programming", items: ["Python (pandas, NumPy, SciPy)", "Jupyter", "SQL", "FastAPI", "Git & GitHub Actions"] },
-  { icon: Brain, title: "AI & Machine Learning", items: ["Machine Learning", "NLP", "Large Language Models (LLM)", "LangGraph & multi-agent systems", "RAG (Qdrant, embeddings)", "LLM evaluation (RAGAS, LLM-as-judge)", "Langfuse tracing", "Deep Learning basics", "Claude Code"] },
-  { icon: MapIcon, title: "Tools & Geospatial", items: ["QGIS", "Remote Sensing"] },
+  { icon: Brain, title: "AI & Machine Learning", items: ["Machine Learning", "NLP", "Large Language Models (LLM)", "LangGraph & multi-agent systems", "RAG (Qdrant, embeddings)", "LLM evaluation (RAGAS, LLM-as-judge)", "Langfuse tracing", "Deep learning (PyTorch)", "Semantic segmentation (U-Net)", "Claude Code"] },
+  { icon: MapIcon, title: "Tools & Geospatial", items: ["QGIS", "Remote Sensing", "Sentinel-2", "MODIS", "Sentinel Hub API", "Docker"] },
 ];
 
 const LANGUAGES = [
@@ -78,16 +78,16 @@ const PROJECTS = [
     github: "https://github.com/Shahzodo5o4/uzbekistan-wc2026",
   },
   {
-    title: "AquaMonitor v2.0",
-    subtitle: "Satellite-Based Water Reservoir Monitoring",
-    timeline: "Mar 2025 – May 2025",
+    title: "AquaMonitor",
+    subtitle: "Reservoir Monitoring from Sentinel-2 Imagery (B.Sc. Thesis)",
+    timeline: "Feb 2026 – May 2026",
     description:
-      "A monitoring system that tracks water reservoir levels from Sentinel-2 multispectral satellite imagery, using deep learning for automated water-body segmentation and change detection over time. Geospatial data is processed and visualized in QGIS.",
-    tech: ["Python", "Deep Learning", "Sentinel-2", "QGIS", "Remote Sensing"],
+      "My bachelor's thesis: an automated system that monitors five Uzbek reservoirs (Andijan, Charvak, Sardoba, Talimarjan, Kattakurgan) from Sentinel-2 imagery. A ResNet34-U-Net (ImageNet encoder adapted to 6 spectral bands) trained on the public ESWKB water dataset reaches val. IoU 0.930 and F1 0.957 (precision 0.959, recall 0.962). Imagery is pulled asynchronously from the Sentinel Hub API with dynamic tiling and an MNDWI fallback for cloudy scenes, producing 606 monthly observations for 2016–2026 stored in SQLite. Results are served through a FastAPI + Leaflet.js map viewer, containerised with Docker. Thesis grade: 95/100.",
+    tech: ["Python", "PyTorch", "ResNet34-U-Net", "Sentinel-2", "Sentinel Hub API", "FastAPI", "Leaflet.js", "Docker", "SQLite"],
   },
   {
     title: "AI Traffic Object Detection",
-    subtitle: "Driver Assistance (ADAS)",
+    subtitle: "Driver Assistance (ADAS) · Team Project",
     timeline: "2025",
     description:
       "A real-time traffic object detection system for advanced driver-assistance. An ensemble architecture combining YOLOv8s and MobileNetV3 handles detection and classification, deployed in a Flask web application with browser-playable video output.",
@@ -108,6 +108,14 @@ const TIMELINE = [
     ],
   },
   {
+    kind: "experience", role: "Student Expert — ASIIN e.V. Accreditation Panels",
+    org: "ASIIN e.V. (Germany) · Namangan & Nukus, Uzbekistan", date: "Sep 2026 – Oct 2026",
+    points: [
+      "Assessed Computer Science and Engineering degree programmes at Namangan and Nukus state technical universities against ASIIN and EUR-Inf criteria",
+      "Reviewed self-assessment reports and evidence, and took part in on-site audits alongside professors from German universities",
+    ],
+  },
+  {
     kind: "experience", role: "AI/ML Trainee",
     org: "IT Park Uzbekistan · Apprenticeship — Tashkent (On-site)", date: "Apr 2026 – Aug 2026",
     points: [
@@ -118,16 +126,30 @@ const TIMELINE = [
   {
     kind: "education", role: "M.Sc. in Geographic Information Systems and Technologies",
     org: "Tashkent University of Information Technologies", date: "Sep 2026 – Present",
-    points: ["Geospatial data analysis, remote sensing (Sentinel-2), and GIS automation"],
+    points: ["Thesis: \"Development of a Geoinformation Model for Forecasting Water Body Dynamics Based on MODIS and Climate Data\""],
+  },
+  {
+    kind: "education", role: "Data Analytics Course (in progress)",
+    org: "Najot Ta'lim, Tashkent", date: "Jun 2026 – Dec 2026",
+    points: ["SQL (PostgreSQL), Excel, Python (pandas, JSON, requests) and Power BI, finishing with a capstone project"],
+  },
+  {
+    kind: "education", role: "UZCARD Academy — Applied IT & Data Science",
+    org: "UZCARD Academy, Tashkent · Certificate", date: "May 2026 – Oct 2026",
+    points: ["Completed the programme; individual project: UZCARD card-payments analysis (PostgreSQL, Python, Power BI)"],
   },
   {
     kind: "education", role: "B.Sc. in Computer Engineering",
     org: "Tashkent University of Information Technologies", date: "Sep 2022 – May 2026",
-    points: ["Foundation across programming, data, and engineering"],
+    points: [
+      "GPA 4.53 / 5.0 · ASIIN-accredited programme",
+      "Thesis: \"A Deep Learning–Based Approach for Detecting Water Bodies in Satellite Imagery for Environmental Monitoring\" (95/100)",
+    ],
   },
 ];
 
 const CERTS = [
+  { name: "UZCARD Academy — Applied IT & Data Science", issuer: "UZCARD Academy · Issued Oct 2026", featured: true },
   { name: "Claude Code in Action", issuer: "Anthropic · Issued Jun 2026", featured: true },
   { name: "Google Data Analytics", issuer: "Professional Certificate", featured: true },
   { name: "Google Advanced Data Analytics", issuer: "Certificate", featured: true },
