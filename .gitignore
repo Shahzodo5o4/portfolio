@@ -12,3 +12,6 @@ npm-debug.log*
 cv/
 prep/
 jobs/
+applications/
+Claude outputs/
+.claude/

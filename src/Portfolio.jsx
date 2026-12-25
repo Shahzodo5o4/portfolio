@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import {
   Github, Linkedin, Mail, Phone, MapPin, ArrowRight, ArrowDown,
   Sun, Moon, Database, Code2, Brain, Map as MapIcon, GraduationCap,
-  Briefcase, Award, ExternalLink, Send, Menu, X, Languages, Check,
+  Briefcase, Award, ExternalLink, Send, Menu, X, Languages, Check, Download, ChevronDown,
 } from "lucide-react";
 
 /* ============================================================================
@@ -21,18 +21,29 @@ const PROFILE = {
   email: "shahzod.bahronov05@gmail.com",
   phone: "+998 94 426 22 40",
   summary:
-    "Data analyst turning raw data into clear, actionable insights — from the SQL that finds the leak through to the Power BI report that prices it. Currently Manager of International Rankings at TUIT, Tashkent, and an M.Sc. student in Geographic Information Systems, forecasting water-body dynamics from satellite and climate data. Experienced in working with machine learning, NLP, and large language models, including production-style multi-agent systems with RAG, evaluation, and tracing. Google-certified across the full analytics workflow.",
+    "I take a question from raw data to a decision: SQL to find the leak, Python to test it, Power BI to price it. Manager of International Rankings at TUIT, Tashkent, with M.Sc. research on forecasting water-body dynamics from satellite and climate data.",
   socials: {
     github: "https://github.com/Shahzodo5o4",
     linkedin: "https://www.linkedin.com/in/shahzod-bahronov-812041339",
+    telegram: "https://t.me/shahzod_bahronov",
   },
 };
 
 // Quick "at a glance" stats shown in the hero (mono = data-console feel).
 const STATS = [
-  { label: "Google certs", value: "4" },
-  { label: "ML projects", value: "3" },
-  { label: "English", value: "IELTS 6.5" },
+  { label: "card transactions analysed", value: "60,320" },
+  { label: "rows in portfolio database", value: "1.67M" },
+  { label: "universities scored", value: "115" },
+  { label: "IELTS", value: "6.5" },
+];
+
+// Vite serves files in public/ under the configured base path.
+const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
+
+const RESUMES = [
+  { label: "English", file: "Shahzod_Bahronov_Data_Analyst_EN.pdf" },
+  { label: "O‘zbekcha", file: "Shahzod_Bahronov_Data_Analyst_UZ.pdf" },
+  { label: "Русский", file: "Shahzod_Bahronov_Data_Analyst_RU.pdf" },
 ];
 
 const SKILL_GROUPS = [
@@ -48,50 +59,84 @@ const LANGUAGES = [
   { name: "Russian", level: "B1" },
 ];
 
+const FILTERS = ["All", "Data analytics", "AI & geodata"];
+
+const GH = "https://github.com/Shahzodo5o4";
+const PAGES = "https://shahzodo5o4.github.io";
+
 const PROJECTS = [
   {
     title: "UZCARD Card Payments",
-    subtitle: "Where the Money Leaks — 60,000 Transactions, Three Findings",
+    subtitle: "Where the money leaks",
+    category: "Data analytics",
+    featured: true,
+    image: "img/10-dashboard-overview.png",
     timeline: "Aug 2026",
-    description:
-      "Each of the three findings contradicts the answer the obvious GROUP BY gives. There is no student problem — there is a virtual-card-for-students problem, and the difference is a Simpson's paradox worth 16.2 mln UZS. The bank's own merchant risk label does not merely fail: inside the categories that matter it runs backwards, and the merchants it calls safest generate 4.3× the disputes of the ones it calls risky. And the entire card-not-present dispute problem lives in a five-hour window, which turns \"e-commerce is risky\" into a rule that fires once a day at 46.9% precision instead of forty times at 1.2%. Ends in a three-page Power BI report on a star schema, with both leaks priced in UZS so they can be ranked against each other. First of four analyses on one PostgreSQL database — four schemas, 1.67M rows.",
-    tech: ["PostgreSQL", "Window functions", "Python", "pandas", "Power BI", "Star schema", "Data quality"],
-    github: "https://github.com/Shahzodo5o4/data-analyst-portfolio",
+    description: "Three findings on course case data, each contradicting what the obvious GROUP BY says. Ends in a three-page Power BI report on a star schema, with both leaks priced in UZS.",
+    highlights: [
+      "A Simpson’s paradox worth UZS 16.2M: the problem is virtual cards for students, not students",
+      "The bank’s \"safest\" merchants generate 4.3× the disputes of the \"risky\" ones",
+      "A five-hour window lifts fraud-rule precision from 1.2% to 46.9%",
+    ],
+    tech: ["PostgreSQL", "Python", "Power BI", "Star schema"],
+    github: `${GH}/data-analyst-portfolio`,
+    demo: `${PAGES}/data-analyst-portfolio/`,
   },
   {
-    title: "Multi-Agent AI Analyst",
-    subtitle: "Supervisor-Led Agent Team with a Critic Loop",
-    timeline: "Jul 2026",
-    description:
-      "A LangGraph supervisor routes each question to the right specialist — RAG document retrieval, web search, text-to-SQL, or sandboxed Python — then a critic verifies the draft answer before it reaches the user. Includes long-term memory, guarded SQL, a process-isolated code sandbox, RAGAS + LLM-judge evaluation over 14 questions (100% routing accuracy), and Langfuse tracing. Deployed free on Render + GitHub Pages.",
-    tech: ["Python", "LangGraph", "RAG", "Qdrant", "FastAPI", "Langfuse", "RAGAS"],
-    github: "https://github.com/Shahzodo5o4/multi-agent-ai-analyst",
-    demo: "https://shahzodo5o4.github.io/multi-agent-ai-analyst/",
+    title: "CA-IT Rank",
+    subtitle: "IT university index for Central Asia",
+    category: "Data analytics",
+    timeline: "2026",
+    description: "An index built only from open sources. Pilot cycle: 293 organisations reviewed, 115 universities scored on 13 indicators.",
+    tech: ["Python", "Open data", "Web platform"],
+    github: `${GH}/ca-it-rank`,
+    demo: "https://caitrank.uz/",
   },
   {
     title: "Uzbekistan · World Cup 2026",
-    subtitle: "Statistical Match Prediction & Tournament Simulation",
+    subtitle: "Match prediction and tournament simulation",
+    category: "Data analytics",
     timeline: "Jun 2026",
-    description:
-      "A Dixon–Coles (bivariate Poisson) model trained on 49,000+ international matches (1872–2026) predicts every World Cup 2026 game, a 60,000-run Monte Carlo simulation estimates each team's title chances, and interactive dashboards provide live tracking and tactical what-if analysis for Uzbekistan.",
-    tech: ["Python", "pandas", "SciPy", "Monte Carlo", "Statistical Modeling", "Dashboards"],
-    github: "https://github.com/Shahzodo5o4/uzbekistan-wc2026",
+    description: "A Dixon–Coles model trained on 49,000+ international matches and a 60,000-run Monte Carlo simulation, shown in interactive dashboards.",
+    tech: ["Python", "pandas", "SciPy", "Monte Carlo"],
+    github: `${GH}/uzbekistan-wc2026`,
+    demo: `${PAGES}/uzbekistan-wc2026/`,
+  },
+  {
+    title: "Multi-Agent AI Analyst",
+    subtitle: "Supervisor-led agents with a critic loop",
+    category: "AI & geodata",
+    timeline: "Jul 2026",
+    description: "A LangGraph supervisor routes questions to document retrieval, web search, text-to-SQL or sandboxed Python; a critic verifies each answer. 100% routing accuracy on a 14-question test set.",
+    tech: ["LangGraph", "RAG", "FastAPI", "Langfuse"],
+    github: `${GH}/multi-agent-ai-analyst`,
+    demo: `${PAGES}/multi-agent-ai-analyst/`,
+  },
+  {
+    title: "RapidQuake",
+    subtitle: "NASA Space Apps Challenge 2026 · Team project",
+    category: "AI & geodata",
+    timeline: "2026",
+    description: "NISAR radar change detection that ranks city districts by earthquake damage, so emergency teams know where to go first.",
+    tech: ["NISAR radar", "Change detection", "Web map"],
+    github: `${GH}/RapidQuake`,
+    demo: `${PAGES}/RapidQuake/`,
   },
   {
     title: "AquaMonitor",
-    subtitle: "Reservoir Monitoring from Sentinel-2 Imagery (B.Sc. Thesis)",
-    timeline: "Feb 2026 – May 2026",
-    description:
-      "My bachelor's thesis: an automated system that monitors five Uzbek reservoirs (Andijan, Charvak, Sardoba, Talimarjan, Kattakurgan) from Sentinel-2 imagery. A ResNet34-U-Net (ImageNet encoder adapted to 6 spectral bands) trained on the public ESWKB water dataset reaches val. IoU 0.930 and F1 0.957 (precision 0.959, recall 0.962). Imagery is pulled asynchronously from the Sentinel Hub API with dynamic tiling and an MNDWI fallback for cloudy scenes, producing 606 monthly observations for 2016–2026 stored in SQLite. Results are served through a FastAPI + Leaflet.js map viewer, containerised with Docker. Thesis grade: 95/100.",
-    tech: ["Python", "PyTorch", "ResNet34-U-Net", "Sentinel-2", "Sentinel Hub API", "FastAPI", "Leaflet.js", "Docker", "SQLite"],
+    subtitle: "B.Sc. thesis · 95/100",
+    category: "AI & geodata",
+    timeline: "Feb – May 2026",
+    description: "Monitors five Uzbek reservoirs from Sentinel-2 imagery. A ResNet34-U-Net (validation IoU 0.930) produced 606 monthly observations for 2016–2026.",
+    tech: ["PyTorch", "Sentinel-2", "FastAPI", "Docker"],
   },
   {
     title: "AI Traffic Object Detection",
-    subtitle: "Driver Assistance (ADAS) · Team Project",
+    subtitle: "Driver assistance · Team project",
+    category: "AI & geodata",
     timeline: "2025",
-    description:
-      "A real-time traffic object detection system for advanced driver-assistance. An ensemble architecture combining YOLOv8s and MobileNetV3 handles detection and classification, deployed in a Flask web application with browser-playable video output.",
-    tech: ["Python", "YOLOv8s", "MobileNetV3", "Flask", "Computer Vision"],
+    description: "Real-time traffic object detection with YOLOv8s and MobileNetV3 in a Flask web application.",
+    tech: ["YOLOv8s", "MobileNetV3", "Flask"],
   },
 ];
 
@@ -108,7 +153,7 @@ const TIMELINE = [
     ],
   },
   {
-    kind: "experience", role: "Student Expert — ASIIN e.V. Accreditation Panels",
+    kind: "experience", role: "Accreditation Panel Member",
     org: "ASIIN e.V. (Germany) · Namangan & Nukus, Uzbekistan", date: "Sep 2026 – Present",
     points: [
       "Assessing Computer Science and Engineering degree programmes at Namangan and Nukus state technical universities against ASIIN and EUR-Inf criteria",
@@ -129,7 +174,7 @@ const TIMELINE = [
     points: ["Thesis: \"Development of a Geoinformation Model for Forecasting Water Body Dynamics Based on MODIS and Climate Data\""],
   },
   {
-    kind: "education", role: "Data Analytics Course (in progress)",
+    kind: "education", role: "Data Analytics Course",
     org: "Najot Ta'lim, Tashkent", date: "Jun 2026 – Dec 2026",
     points: ["SQL (PostgreSQL), Excel, Python (pandas, JSON, requests) and Power BI, finishing with a capstone project"],
   },
@@ -217,6 +262,7 @@ export default function Portfolio() {
   const [isDark, setIsDark] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("about");
+  const [filter, setFilter] = useState("All");
 
   // Theme tokens — every color decision flows from here.
   const c = isDark
@@ -288,11 +334,13 @@ export default function Portfolio() {
                 {s.label}
               </button>
             ))}
+            <ResumeMenu c={c} accentBg={accentBg} label="CV" align="right" compact />
             <ThemeToggle isDark={isDark} onToggle={() => setIsDark(!isDark)} c={c} />
           </div>
 
           {/* mobile controls */}
           <div className="flex md:hidden items-center gap-1">
+            <ResumeMenu c={c} accentBg={accentBg} label="CV" align="right" compact />
             <ThemeToggle isDark={isDark} onToggle={() => setIsDark(!isDark)} c={c} />
             <button onClick={() => setMenuOpen(!menuOpen)} className={`p-2 rounded-md ${c.muted}`} aria-label="Menu">
               {menuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -342,26 +390,24 @@ export default function Portfolio() {
             <p className={`mt-6 max-w-2xl text-base sm:text-lg leading-relaxed ${c.muted}`}>{PROFILE.summary}</p>
           </Reveal>
 
-          <Reveal delay={260}>
-            <div className="mt-8 flex flex-wrap gap-3">
+          <Reveal delay={260} className="relative z-20">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <ResumeMenu c={c} accentBg={accentBg} label="Download CV" />
               <button
                 onClick={() => go("projects")}
-                className={`${accentBg} text-slate-950 font-semibold px-5 py-3 rounded-lg flex items-center gap-2 transition-transform hover:-translate-y-0.5`}
+                className={`${c.border} border ${c.text} font-semibold px-5 py-3 rounded-lg flex items-center gap-2 transition-colors ${c.cardHover}`}
               >
                 View my work <ArrowRight size={18} />
               </button>
-              <button
-                onClick={() => go("contact")}
-                className={`${c.border} border ${c.text} font-semibold px-5 py-3 rounded-lg flex items-center gap-2 transition-colors ${c.cardHover}`}
-              >
-                Contact me <Mail size={18} />
-              </button>
+              <SocialIcon icon={Github} href={PROFILE.socials.github} label="GitHub" c={c} accent={accent} />
+              <SocialIcon icon={Linkedin} href={PROFILE.socials.linkedin} label="LinkedIn" c={c} accent={accent} />
+              <SocialIcon icon={Send} href={PROFILE.socials.telegram} label="Telegram" c={c} accent={accent} />
             </div>
           </Reveal>
 
           {/* hero stat strip */}
           <Reveal delay={320}>
-            <div className={`mt-12 grid grid-cols-3 gap-3 max-w-lg`}>
+            <div className={`mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl`}>
               {STATS.map((s) => (
                 <div key={s.label} className={`${c.card} ${c.border} border rounded-xl px-4 py-3`}>
                   <div className={`font-mono text-xl sm:text-2xl font-bold ${accent}`}>{s.value}</div>
@@ -425,38 +471,24 @@ export default function Portfolio() {
 
       {/* ---------------- PROJECTS ---------------- */}
       <Section id="projects" eyebrow="02 — Selected work" title="Featured projects" c={c} accent={accent} accentBg={accentBg}>
-        <div className="grid lg:grid-cols-2 gap-5">
-          {PROJECTS.map((p, i) => (
-            <Reveal key={p.title} delay={i * 100}>
-              <article className={`${c.card} ${c.border} border ${c.cardHover} rounded-2xl p-6 sm:p-7 h-full flex flex-col transition-colors`}>
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="text-xl font-bold">{p.title}</h3>
-                    <p className={`text-sm ${accent} font-medium`}>{p.subtitle}</p>
-                  </div>
-                  <span className={`font-mono text-xs ${c.muted} whitespace-nowrap pt-1`}>{p.timeline}</span>
-                </div>
-                <p className={`mt-4 text-sm leading-relaxed ${c.muted} flex-1`}>{p.description}</p>
-                <div className="mt-5 flex flex-wrap gap-2">
-                  {p.tech.map((t) => (
-                    <span key={t} className={`${c.chip} font-mono text-xs px-2.5 py-1 rounded-md`}>{t}</span>
-                  ))}
-                </div>
-                {(p.github || p.demo) && (
-                  <div className={`mt-6 pt-5 ${c.border} border-t flex gap-3`}>
-                    {p.github && (
-                      <a href={p.github} target="_blank" rel="noreferrer" className={`flex items-center gap-1.5 text-sm font-medium ${c.muted} transition-colors`}>
-                        <Github size={16} /> Code
-                      </a>
-                    )}
-                    {p.demo && (
-                      <a href={p.demo} target="_blank" rel="noreferrer" className={`flex items-center gap-1.5 text-sm font-medium ${accent}`}>
-                        <ExternalLink size={16} /> Live demo
-                      </a>
-                    )}
-                  </div>
-                )}
-              </article>
+        <div className="flex flex-wrap gap-2 mb-6" role="group" aria-label="Filter projects">
+          {FILTERS.map((f) => (
+            <button
+              key={f}
+              onClick={() => setFilter(f)}
+              aria-pressed={filter === f}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-colors ${
+                filter === f ? `${accentBg} text-slate-950` : `${c.chip}`
+              }`}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {PROJECTS.filter((p) => filter === "All" || p.category === filter).map((p, i) => (
+            <Reveal key={p.title} delay={i * 60} className={p.featured ? "md:col-span-2 lg:col-span-3" : ""}>
+              <ProjectCard p={p} c={c} accent={accent} />
             </Reveal>
           ))}
         </div>
@@ -464,37 +496,9 @@ export default function Portfolio() {
 
       {/* ---------------- TIMELINE ---------------- */}
       <Section id="timeline" eyebrow="03 — Journey" title="Experience & education" c={c} accent={accent} accentBg={accentBg}>
-        <div className="relative">
-          {/* vertical rail */}
-          <div className={`absolute left-3 top-1 bottom-1 w-px ${c.rule}`} />
-          <div className="space-y-6">
-            {TIMELINE.map((item, i) => {
-              const Icon = item.kind === "education" ? GraduationCap : Briefcase;
-              return (
-                <Reveal key={i} delay={i * 80}>
-                  <div className="relative pl-12">
-                    <span className={`absolute left-0 top-0.5 ${c.card} ${c.border} border rounded-full p-1.5 ${accent}`}>
-                      <Icon size={16} />
-                    </span>
-                    <div className={`${c.card} ${c.border} border rounded-2xl p-5`}>
-                      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-                        <h3 className="font-semibold">{item.role}</h3>
-                        <span className={`font-mono text-xs ${c.muted}`}>{item.date}</span>
-                      </div>
-                      <p className={`text-sm ${accent} mt-0.5`}>{item.org}</p>
-                      <ul className="mt-3 space-y-1.5">
-                        {item.points.map((pt, j) => (
-                          <li key={j} className={`text-sm ${c.muted} flex gap-2`}>
-                            <Check size={15} className={`${accent} mt-0.5 shrink-0`} /> {pt}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
+        <div className="grid lg:grid-cols-2 gap-8">
+          <TimelineColumn title="Experience" icon={Briefcase} items={TIMELINE.filter((t) => t.kind === "experience")} c={c} accent={accent} />
+          <TimelineColumn title="Education & training" icon={GraduationCap} items={TIMELINE.filter((t) => t.kind === "education")} c={c} accent={accent} />
         </div>
       </Section>
 
@@ -533,7 +537,7 @@ export default function Portfolio() {
               <div className="flex gap-3 pt-3">
                 <SocialIcon icon={Github} href={PROFILE.socials.github} label="GitHub" c={c} accent={accent} />
                 <SocialIcon icon={Linkedin} href={PROFILE.socials.linkedin} label="LinkedIn" c={c} accent={accent} />
-                <SocialIcon icon={Mail} href={`mailto:${PROFILE.email}`} label="Email" c={c} accent={accent} />
+                <SocialIcon icon={Send} href={PROFILE.socials.telegram} label="Telegram" c={c} accent={accent} />
               </div>
             </div>
           </Reveal>
@@ -557,6 +561,125 @@ export default function Portfolio() {
 }
 
 /* ---------- reusable presentational components ----------------------------- */
+
+// Button that opens a list of resume PDFs, one per language.
+function ResumeMenu({ c, accentBg, label, align = "left", compact = false }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e) => { if (!ref.current.contains(e.target)) setOpen(false); };
+    const esc = (e) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", esc);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", esc);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className="relative">
+      <button
+        onClick={() => setOpen(!open)}
+        aria-expanded={open}
+        className={`${accentBg} text-slate-950 font-semibold rounded-lg flex items-center gap-2 ${compact ? "px-3 py-1.5 text-sm mx-1" : "px-5 py-3"}`}
+      >
+        <Download size={compact ? 15 : 18} /> {label} <ChevronDown size={14} />
+      </button>
+      {open && (
+        <div className={`absolute top-full mt-2 ${align === "right" ? "right-0" : "left-0"} z-50 w-52 ${c.card} ${c.text} ${c.border} border rounded-xl p-1.5 shadow-xl`}>
+          {RESUMES.map((r) => (
+            <a
+              key={r.file}
+              href={asset(`resume/${r.file}`)}
+              download
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-between rounded-lg px-3 py-2 text-sm hover:bg-cyan-500 hover:text-slate-950"
+            >
+              {r.label} <span className="font-mono text-xs">PDF</span>
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ProjectCard({ p, c, accent }) {
+  return (
+    <article className={`${c.card} ${c.border} border ${c.cardHover} rounded-2xl overflow-hidden h-full flex flex-col transition-colors ${p.featured ? "lg:flex-row" : ""}`}>
+      {p.image && (
+        <a href={p.demo} target="_blank" rel="noreferrer" className={`lg:w-1/2 bg-white flex items-center ${c.border} border-b lg:border-b-0 lg:border-r`}>
+          <img src={asset(p.image)} alt={`${p.title} Power BI dashboard`} loading="lazy" className="w-full h-auto" />
+        </a>
+      )}
+      <div className={`p-6 flex flex-col flex-1 ${p.featured ? "lg:w-1/2" : ""}`}>
+        <span className={`font-mono text-xs ${c.muted}`}>{p.timeline}</span>
+        <h3 className="text-xl font-bold mt-1">{p.title}</h3>
+        <p className={`text-sm ${accent} font-medium`}>{p.subtitle}</p>
+        <p className={`mt-3 text-sm leading-relaxed ${c.muted}`}>{p.description}</p>
+        {p.highlights && (
+          <ul className="mt-3 space-y-1.5">
+            {p.highlights.map((h) => (
+              <li key={h} className="text-sm flex gap-2">
+                <Check size={15} className={`${accent} mt-0.5 shrink-0`} /> {h}
+              </li>
+            ))}
+          </ul>
+        )}
+        <div className="mt-auto pt-4 flex flex-wrap gap-2">
+          {p.tech.map((t) => (
+            <span key={t} className={`${c.chip} font-mono text-xs px-2.5 py-1 rounded-md`}>{t}</span>
+          ))}
+        </div>
+        {(p.github || p.demo) && (
+          <div className={`mt-4 pt-4 ${c.border} border-t flex gap-4`}>
+            {p.github && (
+              <a href={p.github} target="_blank" rel="noreferrer" className={`flex items-center gap-1.5 text-sm font-medium ${c.muted}`}>
+                <Github size={16} /> Code
+              </a>
+            )}
+            {p.demo && (
+              <a href={p.demo} target="_blank" rel="noreferrer" className={`flex items-center gap-1.5 text-sm font-medium ${accent}`}>
+                <ExternalLink size={16} /> Live
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function TimelineColumn({ title, icon: Icon, items, c, accent }) {
+  return (
+    <div>
+      <h3 className="font-semibold text-lg mb-4 flex items-center gap-2">
+        <Icon size={20} className={accent} /> {title}
+      </h3>
+      <div className="space-y-4">
+        {items.map((item, i) => (
+          <Reveal key={item.role} delay={i * 60}>
+            <div className={`${c.card} ${c.border} border rounded-2xl p-5`}>
+              <span className={`font-mono text-xs ${c.muted}`}>{item.date}</span>
+              <h4 className="font-semibold mt-1">{item.role}</h4>
+              <p className={`text-sm ${accent} mt-0.5`}>{item.org}</p>
+              <ul className="mt-3 space-y-1.5">
+                {item.points.map((pt) => (
+                  <li key={pt} className={`text-sm ${c.muted} flex gap-2`}>
+                    <Check size={15} className={`${accent} mt-0.5 shrink-0`} /> {pt}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function ThemeToggle({ isDark, onToggle, c }) {
   return (
@@ -605,7 +728,7 @@ function SocialIcon({ icon: Icon, href, label, c, accent }) {
       target="_blank"
       rel="noreferrer"
       aria-label={label}
-      className={`${c.card} ${c.border} border rounded-lg p-3 ${c.muted} hover:${accent.replace("text-", "text-")} transition-colors`}
+      className={`${c.card} ${c.border} border rounded-lg p-3 ${c.muted} hover:border-cyan-400 transition-colors`}
     >
       <Icon size={20} />
     </a>
