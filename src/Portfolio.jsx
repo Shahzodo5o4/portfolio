@@ -29,14 +29,6 @@ const PROFILE = {
   },
 };
 
-// Quick "at a glance" stats shown in the hero (mono = data-console feel).
-const STATS = [
-  { label: "card transactions analysed", value: "60,320" },
-  { label: "rows in portfolio database", value: "1.67M" },
-  { label: "universities scored", value: "115" },
-  { label: "IELTS", value: "6.5" },
-];
-
 // Vite serves files in public/ under the configured base path.
 const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
 
@@ -127,8 +119,9 @@ const PROJECTS = [
     subtitle: "B.Sc. thesis · 95/100",
     category: "AI & geodata",
     timeline: "Feb – May 2026",
-    description: "Monitors five Uzbek reservoirs from Sentinel-2 imagery. A ResNet34-U-Net (validation IoU 0.930) produced 606 monthly observations for 2016–2026.",
+    description: "Monitors five Uzbek reservoirs from Sentinel-2 imagery. A ResNet34-U-Net (validation IoU 0.930) produced 570 monthly observations for 2016–2026.",
     tech: ["PyTorch", "Sentinel-2", "FastAPI", "Docker"],
+    github: `${GH}/aquamonitor`,
   },
   {
     title: "AI Traffic Object Detection",
@@ -193,6 +186,28 @@ const TIMELINE = [
   },
 ];
 
+const PUBLICATIONS = [
+  {
+    type: "Journal article",
+    title: "Satellite-Based Analysis of Surface Area Dynamics of the Snowmelt-Fed Charvak Reservoir and Their Short-Term Predictability from MODIS Snow Cover and Reanalysis Data",
+    authors: "Kuchkorov T., Bahronov Sh.",
+    venue: "Journal of Intelligent Systems and Computational Engineering, 2026, 1(1), 1\u201310",
+    link: "https://dtai.uz/journals/jisce",
+  },
+  {
+    type: "Conference thesis \u00b7 in Uzbek",
+    title: "Assessment of seasonal and long-term snow cover dynamics in the Charvak reservoir catchment from MODIS data",
+    authors: "Bahronov Sh., Kuchkorov T.",
+    venue: "Republican scientific-technical conference \"Digital Transformation\", Namangan, 2026, 48\u201351",
+  },
+  {
+    type: "Conference thesis \u00b7 in Uzbek",
+    title: "Methodology of a geoinformation model for forecasting reservoir area from MODIS and climate data: the case of the Charvak reservoir",
+    authors: "Bahronov Sh., Kuchkorov T.",
+    venue: "V International Scientific Conference, Tashkent, 2026, Part I, 439\u2013441",
+  },
+];
+
 const CERTS = [
   { name: "UZCARD Academy — Applied IT & Data Science", issuer: "UZCARD Academy · Issued Oct 2026", featured: true },
   { name: "Claude Code in Action", issuer: "Anthropic · Issued Jun 2026", featured: true },
@@ -209,6 +224,7 @@ const SECTIONS = [
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Projects" },
   { id: "timeline", label: "Experience" },
+  { id: "publications", label: "Publications" },
   { id: "certs", label: "Certifications" },
   { id: "contact", label: "Contact" },
 ];
@@ -405,18 +421,6 @@ export default function Portfolio() {
             </div>
           </Reveal>
 
-          {/* hero stat strip */}
-          <Reveal delay={320}>
-            <div className={`mt-12 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl`}>
-              {STATS.map((s) => (
-                <div key={s.label} className={`${c.card} ${c.border} border rounded-xl px-4 py-3`}>
-                  <div className={`font-mono text-xl sm:text-2xl font-bold ${accent}`}>{s.value}</div>
-                  <div className={`text-xs ${c.muted} mt-0.5`}>{s.label}</div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-
           <div className="mt-14 hidden sm:flex">
             <button onClick={() => go("skills")} className={`${c.muted} flex items-center gap-2 text-sm font-mono`}>
               <ArrowDown size={16} className="animate-bounce" /> scroll
@@ -502,8 +506,29 @@ export default function Portfolio() {
         </div>
       </Section>
 
+      {/* ---------------- PUBLICATIONS ---------------- */}
+      <Section id="publications" eyebrow="04 — Research" title="Publications" c={c} accent={accent} accentBg={accentBg}>
+        <div className="space-y-4">
+          {PUBLICATIONS.map((pub, i) => (
+            <Reveal key={pub.title} delay={i * 60}>
+              <article className={`${c.card} ${c.border} border rounded-2xl p-5`}>
+                <span className={`font-mono text-xs ${c.muted}`}>{pub.type}</span>
+                <h3 className="font-semibold mt-1">{pub.title}</h3>
+                <p className={`text-sm ${c.muted} mt-1`}>{pub.authors}</p>
+                <p className={`text-sm ${accent}`}>{pub.venue}</p>
+                {pub.link && (
+                  <a href={pub.link} target="_blank" rel="noreferrer" className={`mt-3 inline-flex items-center gap-1.5 text-sm font-medium ${accent}`}>
+                    <ExternalLink size={16} /> Journal website
+                  </a>
+                )}
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </Section>
+
       {/* ---------------- CERTIFICATIONS ---------------- */}
-      <Section id="certs" eyebrow="04 — Credentials" title="Certifications" c={c} accent={accent} accentBg={accentBg}>
+      <Section id="certs" eyebrow="05 — Credentials" title="Certifications" c={c} accent={accent} accentBg={accentBg}>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {CERTS.map((cert, i) => (
             <Reveal key={cert.name} delay={i * 70}>
@@ -522,7 +547,7 @@ export default function Portfolio() {
       </Section>
 
       {/* ---------------- CONTACT ---------------- */}
-      <Section id="contact" eyebrow="05 — Say hello" title="Let's work together" c={c} accent={accent} accentBg={accentBg}>
+      <Section id="contact" eyebrow="06 — Say hello" title="Let's work together" c={c} accent={accent} accentBg={accentBg}>
         <div className="grid lg:grid-cols-2 gap-8">
           {/* direct channels */}
           <Reveal>
